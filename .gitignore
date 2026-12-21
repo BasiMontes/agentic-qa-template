@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+.bun/
+dist/
+build/
+.next/
+.session/
+.scratch/
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

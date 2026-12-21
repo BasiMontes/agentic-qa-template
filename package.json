@@ -1,0 +1,33 @@
+{
+  "name": "agentic-qa-template",
+  "version": "1.0.0",
+  "description": "Template genérico de QA Agéntico con KATA Architecture. 100% gratis, multi-stack, multi-harness.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "setup": "bun install && bun run setup:doctor",
+    "setup:doctor": "node scripts/doctor.js",
+    "repo:check": "bun run format:check && bun run lint:check && bun run types:check && bun run vars:check",
+    "repo:fix": "bun run format:fix && bun run lint:fix",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint:check": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "types:check": "tsc --noEmit",
+    "vars:check": "node scripts/lint-vars.js",
+    "skills:check": "node scripts/skills-check.js",
+    "test": "bun test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:smoke": "playwright test --grep @smoke",
+    "pw:install": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.7.0",
+    "prettier": "^3.4.0",
+    "eslint": "^9.16.0",
+    "bun-types": "^1.1.0"
+  },
+  "engines": { "bun": ">=1.1.0", "node": ">=20.0.0" }
+}

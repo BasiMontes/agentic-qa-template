@@ -1,0 +1,7 @@
+project: { project_name: null, project_key: null, description: null }
+environments:
+  local: { web_url: null, api_url: null }
+  staging: { web_url: null, api_url: null }
+stack: { app_root: ".", package_manager: "bun", test_runner: "playwright" }
+testing: { default_env: "local" }
+git_strategy: { strategy: "solo-main" }

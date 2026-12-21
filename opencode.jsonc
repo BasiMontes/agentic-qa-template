@@ -1,0 +1,9 @@
+{
+  "provider": "google",
+  "model": "gemini-3.5-flash-lite",
+  "mcpServers": {},
+  "permissions": {
+    "allow": ["Bash(bun install)", "Bash(bun run *)", "Bash(git *)", "Read(.agents/**)", "Read(.context/**)", "Read(tests/**)", "Edit(.agents/**)", "Edit(.context/**)", "Edit(tests/**)", "Edit(config/**)", "Edit(package.json)"],
+    "deny": ["Bash(cat .env)", "Bash(grep * .env)", "Bash(cp .env *)", "Bash(printenv)"]
+  }
+}

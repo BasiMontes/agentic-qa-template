@@ -1,0 +1,39 @@
+project:
+  project_name: "Mi Proyecto"
+  project_key: "MP"
+  description: "Descripción breve"
+environments:
+  local:
+    web_url: http://localhost:3000
+    api_url: http://localhost:3000/api
+  staging:
+    web_url: https://staging.example.com
+    api_url: https://staging.example.com/api
+  production:
+    web_url: https://example.com
+    api_url: https://example.com/api
+stack:
+  app_root: .
+  package_manager: bun
+  scripts: { dev: dev, build: build, test: test, lint: lint:check }
+  database: { schema_source: migrations, migrations_tool: null }
+  ui_kit: null
+  hosting: vercel
+  ci: github-actions
+  test_runner: playwright
+testing:
+  default_env: local
+  automation_identity:
+    email_var: QA_E2E_USER_EMAIL
+    password_var: QA_E2E_USER_PASSWORD
+    scope: dedicated-non-production-account
+git_strategy:
+  strategy: solo-main
+  description: "Desarrollo en main con feature branches"
+  branches: { production: main, integration: null, ephemeral_pattern: feature/* }
+  policy: { direct_push_to_protected: forbidden, admin_bypass: false }
+updater:
+  protected_paths: [.agents/project.yaml, AGENTS.md, opencode.jsonc]
+  schema_exempt: []
+external_consumers:
+  - default_env # leído por el resolver de entornos activos
