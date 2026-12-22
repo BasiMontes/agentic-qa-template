@@ -1,31 +1,54 @@
 import { existsSync } from 'fs';
-const path = require('path');
+import { execSync } from 'child_process';
+import { join } from 'path';
+
+const ROOT = process.cwd();
+
+function check(name, fn) {
+  try {
+    const result = fn();
+    if (result) {
+      console.log("✅ " + name);
+      return true;
+    } else {
+      console.log("❌ " + name);
+      return false;
+    }
+  } catch (e) {
+    console.log("❌ " + name + ": " + e.message);
+    return false;
+  }
+}
+
+console.log("\n🔍 Agentic QA Template — Health Check\n");
 
 const checks = [
-  { name: 'Node.js >= 20', test: () => parseInt(process.versions.node.split('.')[0], 10) >= 20 },
-  { name: 'Bun installed', test: () => { try { require('child_process').execSync('bun --version'); return true; } catch { return false; } } },
-  { name: '.agents/project.yaml', test: () => fs.existsSync(path.join(process.cwd(), '.agents/project.yaml')) },
-  { name: 'AGENTS.md', test: () => fs.existsSync(path.join(process.cwd(), 'AGENTS.md')) },
-  { name: 'opencode.jsonc', test: () => fs.existsSync(path.join(process.cwd(), 'opencode.jsonc')) || fs.existsSync(path.join(process.cwd(), 'opencode.json')) },
-  { name: 'package.json', test: () => fs.existsSync(path.join(process.cwd(), 'package.json')) },
-  { name: '.env', test: () => fs.existsSync(path.join(process.cwd(), '.env')) },
-  { name: 'node_modules', test: () => fs.existsSync(path.join(process.cwd(), 'node_modules')) },
+  ["Node.js >= 20", () => parseInt(process.versions.node) >= 20],
+  ["Bun instalado", () => {
+    try {
+      execSync("bun --version", { stdio: "ignore" });
+      return true;
+    } catch { return false; }
+  }],
+  [".agents/project.yaml existe", () => existsSync(join(ROOT, ".agents/project.yaml"))],
+  ["AGENTS.md existe", () => existsSync(join(ROOT, "AGENTS.md"))],
+  ["opencode.jsonc existe", () => existsSync(join(ROOT, "opencode.jsonc"))],
+  ["package.json existe", () => existsSync(join(ROOT, "package.json"))],
+  [".env existe", () => existsSync(join(ROOT, ".env"))],
+  ["node_modules instalado", () => existsSync(join(ROOT, "node_modules"))],
 ];
 
-let hasError = false;
-
-checks.forEach(check => {
-  const passed = check.test();
-  if (passed) {
-    console.log(`✅ ${check.name}`);
-  } else {
-    console.log(`❌ ${check.name}`);
-    hasError = true;
-  }
+let passed = 0;
+checks.forEach(([name, fn]) => {
+  if (check(name, fn)) passed++;
 });
 
-if (hasError) {
+console.log("\n" + passed + "/" + checks.length + " checks passed\n");
+
+if (passed < checks.length) {
+  console.log("⚠️  Algunos checks fallaron. Revisa README.md\n");
   process.exit(1);
 } else {
+  console.log("✅ Todo listo para trabajar con OpenCode + Groq/Gemini\n");
   process.exit(0);
 }
