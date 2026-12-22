@@ -1,4 +1,4 @@
-const fs = require('fs');
+import { existsSync } from 'fs';
 const path = require('path');
 
 const checks = [
