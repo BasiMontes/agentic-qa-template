@@ -1,5 +1,5 @@
 {
   "email": "user@example.com",
-  "password": "SecurePassword123!",
-  "name": "Test User"
+  "password": "securePassword123",
+  "name": "Example User"
 }

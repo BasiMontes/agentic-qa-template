@@ -1,5 +1,5 @@
-# ADR
+# Architecture Decision Records (ADR)
 
-- **Append-only**: No se modifican registros históricos.
-- **Estados**: `proposed`, `accepted`, `superseded`, `deprecated`.
-- **Cuándo escribir uno**: Al tomar decisiones arquitectónicas de impacto significativo.
+- Append-only. Never deleted, only superseded.
+- Status lifecycle: `proposed` → `accepted` → `superseded` → `deprecated`.
+- When to write: Stack/DB change, LTP decision, major trade-off.

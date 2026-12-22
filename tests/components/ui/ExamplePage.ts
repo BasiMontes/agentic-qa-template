@@ -19,10 +19,8 @@ export class ExamplePage {
     await this.submitButton.click();
   }
 
-  async expectError(message?: string | RegExp) {
+  async expectError(message: string) {
     await expect(this.errorMessage).toBeVisible();
-    if (message) {
-      await expect(this.errorMessage).toHaveText(message);
-    }
+    await expect(this.errorMessage).toHaveText(message);
   }
 }

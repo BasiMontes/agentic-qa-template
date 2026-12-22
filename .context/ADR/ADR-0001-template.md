@@ -4,16 +4,23 @@
 Proposed
 
 ## Contexto
-[Contexto del problema]
+[Contexto del problema y fuerzas en juego]
 
-## Decision
-[Decisión tomada]
+## Decisión
+[Decisión tomada y justificación]
 
 ## Consecuencias
-[Consecuencias positivas y negativas]
+### Positivas
+- [Beneficio 1]
+
+### Negativas
+- [Inconveniente 1]
+
+### Riesgos
+- [Riesgo 1]
 
 ## Alternativas
-[Alternativas consideradas]
+- [Alternativa descartada y por qué]
 
 ## Referencias
-[Enlaces o documentos relacionados]
+- [Enlaces o documentos relacionados]

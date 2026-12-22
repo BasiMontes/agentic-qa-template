@@ -1,20 +1,16 @@
 import { Page } from '@playwright/test';
 import { ExamplePage } from '../ui/ExamplePage';
 
-// Decorator stub or metadata helper for ATC tracking
 function atc(key: string) {
   return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
-    // Metadata or test case annotation binding
-    return descriptor;
+    // Metadata decorator placeholder for ATC mapping
   };
 }
 
 export class ExampleStep {
-  readonly page: Page;
   readonly examplePage: ExamplePage;
 
   constructor(page: Page) {
-    this.page = page;
     this.examplePage = new ExamplePage(page);
   }
 
@@ -22,6 +18,6 @@ export class ExampleStep {
   async submitEmptyFormShowsError() {
     await this.examplePage.goto();
     await this.examplePage.submitForm();
-    await this.examplePage.expectError();
+    await this.examplePage.expectError('This field is required');
   }
 }

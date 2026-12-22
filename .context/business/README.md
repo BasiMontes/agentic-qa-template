@@ -1,6 +1,6 @@
-# Business
+# Business Context
 
-- [business-model.md](business-model.md)
-- [market-context.md](market-context.md)
-- [domain-glossary.md](domain-glossary.md)
-- [project-dev-guide.md](project-dev-guide.md)
+- `business-model.md`
+- `market-context.md`
+- `domain-glossary.md` (append-only)
+- `project-dev-guide.md`

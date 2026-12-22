@@ -8,9 +8,5 @@
     "skipLibCheck": true,
     "types": ["bun-types", "@playwright/test"]
   },
-  "include": [
-    "tests/**/*",
-    "config/**/*",
-    "scripts/**/*"
-  ]
+  "include": ["tests", "config", "scripts"]
 }

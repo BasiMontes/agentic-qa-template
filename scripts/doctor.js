@@ -1,56 +1,31 @@
 const fs = require('fs');
 const path = require('path');
 
-function check(name, condition, details = '') {
-  if (condition) {
-    console.log(`✅ ${name}${details ? ` (${details})` : ''}`);
-    return true;
+const checks = [
+  { name: 'Node.js >= 20', test: () => parseInt(process.versions.node.split('.')[0], 10) >= 20 },
+  { name: 'Bun installed', test: () => { try { require('child_process').execSync('bun --version'); return true; } catch { return false; } } },
+  { name: '.agents/project.yaml', test: () => fs.existsSync(path.join(process.cwd(), '.agents/project.yaml')) },
+  { name: 'AGENTS.md', test: () => fs.existsSync(path.join(process.cwd(), 'AGENTS.md')) },
+  { name: 'opencode.jsonc', test: () => fs.existsSync(path.join(process.cwd(), 'opencode.jsonc')) || fs.existsSync(path.join(process.cwd(), 'opencode.json')) },
+  { name: 'package.json', test: () => fs.existsSync(path.join(process.cwd(), 'package.json')) },
+  { name: '.env', test: () => fs.existsSync(path.join(process.cwd(), '.env')) },
+  { name: 'node_modules', test: () => fs.existsSync(path.join(process.cwd(), 'node_modules')) },
+];
+
+let hasError = false;
+
+checks.forEach(check => {
+  const passed = check.test();
+  if (passed) {
+    console.log(`✅ ${check.name}`);
   } else {
-    console.log(`❌ ${name}${details ? ` - ${details}` : ''}`);
-    return false;
+    console.log(`❌ ${check.name}`);
+    hasError = true;
   }
+});
+
+if (hasError) {
+  process.exit(1);
+} else {
+  process.exit(0);
 }
-
-function runDoctor() {
-  let success = true;
-
-  // Node version check >= 20
-  const nodeVersion = process.version;
-  const majorVersion = parseInt(nodeVersion.replace('v', '').split('.')[0], 10);
-  success = check('Node >= 20', majorVersion >= 20, `current ${nodeVersion}`) && success;
-
-  // Bun check
-  let hasBun = false;
-  try {
-    const { execSync } = require('child_process');
-    execSync('bun --version', { stdio: 'ignore' });
-    hasBun = true;
-  } catch (e) {
-    hasBun = false;
-  }
-  success = check('Bun installed', hasBun) && success;
-
-  // Files existence
-  const requiredFiles = [
-    '.agents/project.yaml',
-    'AGENTS.md',
-    'opencode.jsonc',
-    'package.json',
-    '.env',
-    'node_modules'
-  ];
-
-  for (const file of requiredFiles) {
-    const exists = fs.existsSync(path.join(process.cwd(), file));
-    success = check(`File/Dir: ${file}`, exists) && success;
-  }
-
-  if (!success) {
-    process.exit(1);
-  } else {
-    console.log('\nAll health checks passed successfully!');
-    process.exit(0);
-  }
-}
-
-runDoctor();

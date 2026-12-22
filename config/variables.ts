@@ -37,8 +37,8 @@ const envDataMap: Record<Environment, EnvConfig> = {
 };
 
 export function getEnvConfig(env?: Environment): EnvConfig {
-  const activeEnv: Environment = env || (process.env.NODE_ENV as Environment) || 'local';
-  return envDataMap[activeEnv] || envDataMap.local;
+  const currentEnv = env || (process.env.NODE_ENV as Environment) || 'local';
+  return envDataMap[currentEnv] || envDataMap.local;
 }
 
 export const config = getEnvConfig();

@@ -1,11 +1,11 @@
 import { test as base, expect } from '@playwright/test';
 
 export type TestFixtures = {
-  // Add custom fixtures here
+  // Define custom fixtures here if needed
 };
 
 export const test = base.extend<TestFixtures>({
-  // Extend fixtures
+  // Fixture implementations
 });
 
 export { expect };
